@@ -1,0 +1,32 @@
+========================================================================
+TREEVCS (TREE VERSION CONTROL SYSTEM) — TERMS, LICENSE & PRIVACY POLICY
+========================================================================
+Created, Built, and Licensed by: Sadik Laskar
+Official Repository: https://github.com/thesadiklaskar/Tree-Version-Control-System-like-git-in-your-system
+Version: 2.0.0
+
+1. LICENSE GRANT (FREE & OPEN USAGE)
+TreeVCS is free software built and licensed by Sadik Laskar under the MIT
+License. You may freely download, install, and use TreeVCS for personal,
+academic, open-source, AI-agent workflow, and commercial projects at zero cost.
+
+2. PRIVACY & ZERO-TELEMETRY POLICY
+- 100% Local-First Execution: TreeVCS operates entirely on your machine
+  and collects NO telemetry, analytics, usage metrics, or personal data.
+- Zero Cloud Lock-In & Zero Stored API Keys: TreeVCS stores no API tokens
+  or passwords. Remote operations with GitHub (clone, push, pull, fetch)
+  delegate directly to your system's Git transport, Windows Credential
+  Manager, Git Credential Manager, or SSH keys.
+
+3. SECURITY & DATA INTEGRITY
+- Content-addressed SHA-256 object store with zlib compression and atomic
+  lockfile writes (`.tree/index.lock`) to protect concurrent workflows.
+- Always back up critical repositories before performing destructive
+  commands such as `tree reset --hard` or `tree clean -f`.
+
+4. ATTRIBUTION & DISCLAIMER
+- Software Author & Licensor: Sadik Laskar
+- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+  OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+  MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+========================================================================

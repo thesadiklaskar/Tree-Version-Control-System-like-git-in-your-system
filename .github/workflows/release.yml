@@ -1,0 +1,45 @@
+name: Build & Release TreeVCS
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Generate icons
+        run: python scripts/generate_icons.py
+
+      - name: Run test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Build standalone tree.exe
+        run: |
+          pyinstaller --onefile --paths=src --name=tree --icon=scripts/app_icon.ico --version-file=version.txt --distpath=releases/v2.0.0 src/tree.py
+
+      - name: Compile Inno Setup installer
+        uses: Minionguyjpro/Inno-Setup-Action@v1.2.2
+        with:
+          path: scripts/installer_script.iss
+
+      - name: Upload release assets
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            releases/v2.0.0/tree.exe
+            releases/v2.0.0/tree_installer_v2.0.0.exe

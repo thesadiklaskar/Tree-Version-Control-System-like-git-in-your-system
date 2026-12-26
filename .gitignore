@@ -1,1 +1,7 @@
-releases/v1.0.0/*.exe
+releases/*/*.exe
+releases/*.exe
+dist/
+build/
+*.spec
+__pycache__/
+*.pyc

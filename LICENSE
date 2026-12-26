@@ -1,23 +1,23 @@
-STRICT PROPRIETARY AND CONFIDENTIAL
-COMMERCIAL SOURCE-AVAILABLE LICENSE AGREEMENT
+MIT License
 
-Copyright (c) 2026 Sadik Laskar. All Rights Reserved.
+Copyright (c) 2026 Sadik Laskar
 
-1. EXCLUSIVE OWNERSHIP & NOTICE
-This software, including all associated source code, documentation, architectural logic, and algorithms (the "Software"), is the exclusive intellectual property of Sadik Laskar. The presence of this code in a public repository is strictly for portfolio demonstration, viewing, and auditing purposes only. It does NOT constitute an "Open Source" license.
+Built and licensed by Sadik Laskar (https://github.com/thesadiklaskar/Tree-Version-Control-System-like-git-in-your-system).
 
-2. ZERO RIGHTS GRANTED (STRICT PROHIBITION)
-You are expressly and strictly PROHIBITED from:
-- Using, executing, copying, downloading, modifying, or merging the Software.
-- Forking, publishing, distributing, sublicensing, or selling copies of the Software.
-- Creating derivative works based on the logic, UI, or architecture of this Software.
-- Reverse-engineering, decompiling, or extracting proprietary algorithms (e.g., DRM integrations, LMS infrastructure, concurrent WebSocket architectures, defense simulation engines, and AI telemetry).
-- Using any part of this repository to train, fine-tune, or prompt machine learning models or artificial intelligence systems.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-3. COMMERCIAL USE & LICENSING
-No personal, academic, or commercial use is permitted under any circumstances without a prior, mutually executed, written commercial license agreement from the copyright holder. Any unauthorized use, reproduction, or architectural theft will be considered a severe breach of intellectual property rights and will be subject to immediate legal action.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-4. DISCLAIMER OF LIABILITY
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-For commercial licensing inquiries, enterprise acquisition, or written permission, strictly contact:
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

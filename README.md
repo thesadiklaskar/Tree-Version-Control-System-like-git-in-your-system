@@ -1,198 +1,291 @@
+<p align="center">
+  <img src="docs/images/treevcs_banner.jpg" alt="TreeVCS — SHA-256 Local-First Version Control System" width="100%" />
+</p>
 
-# TreeVCS (Tree Version Control System)
+# TreeVCS (`tree`) — High-Performance Git-Compatible Version Control System
 
-**TreeVCS** is a lightweight, intuitive, tree-structured version control system engineered for developers who need clean, visual snapshot management without the bloat of traditional version control tools. Built with a focus on fast execution, visual commit lineage, and zero-dependency standalone distribution, TreeVCS simplifies local tracking, branching, and production releases.
+**Built & Licensed by [Sadik Laskar](https://github.com/thesadiklaskar)**  
+**Repository:** [https://github.com/thesadiklaskar/Tree-Version-Control-System-like-git-in-your-system](https://github.com/thesadiklaskar/Tree-Version-Control-System-like-git-in-your-system)
 
----
-
-## Overview & Purpose
-
-Modern software projects often suffer from overly complex workflows and heavy overhead when all that is needed is deterministic snapshot tracking and clean workspace management. 
-
-**TreeVCS** solves this by enforcing a structural tree-based model for file history. It tracks project revisions as explicit, visual branches that mirror a logical file hierarchy. Designed as a native 64-bit Windows application, TreeVCS can be installed via a setup executable or run directly from source.
+**TreeVCS** (`tree`) is a free, production-grade, local-first version control system engineered in Python and distributed as a standalone Windows executable (`tree.exe`) and automated setup installer (`tree_installer_v2.0.0.exe`). Designed as a fast, cryptographically verifiable alternative to Git, TreeVCS implements full A–Z version control workflows (`tree init`, `add`, `commit`, `status`, `diff`, `log`, `branch`, `checkout`, `switch`, `merge`, `stash`, `tag`, `reset`, `restore`, `cherry-pick`, `verify`, etc.), a full `.gitignore`-grade **`.treeignore`** engine, and **zero-API-key GitHub collaboration** (`clone`, `remote`, `push`, `pull`, `fetch`).
 
 ---
 
-## Key Features
+## Project Overview (For Engineers & Recruiters)
 
-* **Single-Binary Portability:** Compiles into a standalone executable (`tree.exe`) with zero required Python runtime dependencies on target machines.
-* **Intuitive Branching Engine:** Tracks commits in hierarchical tree nodes, making revision traversal and workspace rollbacks instantaneous.
-* **Automatic Exclusions (`.treeignore`):** Automatically generates a `.treeignore` file on initialization, functioning identically to `.gitignore` to keep temporary or unwanted build files out of your snapshots.
-* **Interactive Shell:** Offers a convenient dedicated command-line shell interface (`tree>`) for continuous command entry.
-* **Minimal Resource Footprint:** Optimized snapshot storage engine designed for fast local operation.
+### What Problem Does TreeVCS Solve?
+Modern repositories and autonomous AI coding agents require version control that is deterministic, concurrency-safe, cryptographically auditable, and effortless to install on Windows without configuration friction.
 
----
+TreeVCS builds a complete content-addressed VCS engine from scratch while staying 100% compatible with developer muscle memory (`tree <command>` mirrors `git <command>`) and GitHub remote hosting — **without requiring users to create or paste API tokens**.
 
-## System Requirements & Prerequisites
+### Architectural & Engineering Highlights
 
-| Environment | Requirement |
+| Capability | Engineering Implementation |
 | --- | --- |
-| **Operating System** | Windows 10 / 11 (64-bit) |
-| **Python (Source Build Only)** | Python 3.11+ |
-| **Build Tools (Developers)** | PyInstaller 6.x+, Inno Setup 7+ |
-| **Permissions** | Standard user execution; Administrator required for global setup |
+| **Cryptographic Object Store** | Content-addressed **SHA-256** hashing (`blob`, `commit`, `tag`) with `zlib` compression and 2-character fanout storage (`.tree/objects/xx/...`), stronger than Git's default SHA-1, plus `tree verify` / `tree audit` integrity auditing. |
+| **AI-Agent Zero-Pollution Checkpoints** | Instant workspace snapshots (`tree checkpoint save` / `list` / `restore`) let AI agents and developers experiment safely and roll back in one command **without polluting commit history**. |
+| **High-Speed Status Engine** | `.tree/index.json` v2 stores `(size, mtime_ns)` stat caches so `tree status` and `tree diff` skip unchanged files without re-hashing. |
+| **Concurrency & AI-Agent Safety** | Exclusive `.tree/index.lock` file locking (`O_CREAT \| O_EXCL`) with stale-PID detection, atomic `os.replace` file writes, path-traversal protection (`safe_repo_path`), and `--json` / `--short` machine-readable outputs. |
+| **3-Way Merge & Conflict Engine** | BFS Lowest Common Ancestor (`find_merge_base`), fast-forward detection, line-level 3-way auto-merge, Git-style conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`), and `tree merge --abort` / `--continue`. |
+| **Complete `.treeignore` Engine** | Regex-compiled matcher supporting `#` comments, `!` negations, `/anchored` rules, `dir/` directory rules, `**` double-star globs, nested `.treeignore` files, and `tree check-ignore -v` diagnostics. |
+| **Zero-API-Key GitHub Bridge** | Syncs `.treeignore` rules + `.tree/` exclusions to `.git/info/exclude` (never uploading ignored files) and delegates `clone`/`push`/`pull`/`fetch` to native Git Credential Manager / browser OAuth / SSH. |
+| **Production Windows Packaging** | Multi-resolution (16–256px) Git-style app icon & dedicated `.treeignore` file icon, PE metadata (`version.txt`), Inno Setup installer with EULA/Terms display, Explorer `.treeignore` icon registration, and System `PATH` prepending ahead of `System32\tree.com`. |
+
+### How TreeVCS Innovates Beyond Traditional Git
+
+| Feature | Traditional Git | TreeVCS (`tree`) |
+| --- | --- | --- |
+| **Default Hash Integrity** | SHA-1 (legacy default) | **SHA-256** typed objects + built-in `tree audit` |
+| **AI Agent / Rapid Experimentation** | Pollutes history or requires manual `stash` juggling | **Named `tree checkpoint`** save/restore without touching branch history |
+| **Machine-Readable Telemetry** | Porcelain text parsing | Native **`--json`** on `status`, `verify`, and `audit` |
+| **Inline Directory Tree** | External `tree` tool (unaware of VCS state) | Built-in **`tree tree`** with live `[staged]`, `[modified]`, `[untracked]` badges |
+| **GitHub Compatibility** | Requires Git | **100% compatible** via zero-API-key bridge + automatic `.treeignore` exclusion |
 
 ---
 
-## Installation & Getting Started
+## System Architecture
 
-### Option A: Standard Windows Installer (Recommended for End Users)
+```text
+Working Directory
+   │
+   ├──► .treeignore Engine ──► Filters *.log, build/, secrets, .tree/, .git/
+   │         │
+   │         └──► Auto-synced to .git/info/exclude (never pushed to GitHub)
+   │
+   ├──► Stat-Cached Index (.tree/index.json v2, guarded by .tree/index.lock)
+   │         │
+   │         └──► SHA-256 + zlib Content-Addressed Store (.tree/objects/xx/...)
+   │
+   ├──► Refs & Reflog (.tree/HEAD, .tree/refs/heads/*, .tree/refs/tags/*, .tree/logs/)
+   │
+   └──► GitHub Transport Bridge (tree remote / push / pull / fetch / clone)
+             └──► Native Git Credential Manager / SSH (Zero API Keys Required)
+```
 
-If you just want to download and use the tool without messing with code, follow these steps:
+---
 
-1. Download the latest `tree_installer_v1.0.0.exe` directly from the [Releases Page](https://github.com/labsadik/TreeVCS/releases).
-2. Run the setup executable and follow the wizard instructions.
-3. Open a **new** PowerShell terminal and verify your installation:
+## Installation & Setup
+
+### Option A: Windows Setup Installer (Recommended for End Users)
+
+1. Download **`tree_installer_v2.0.0.exe`** (or standalone **`tree.exe`**) from the [Releases Page](https://github.com/thesadiklaskar/Tree-Version-Control-System-like-git-in-your-system/releases).
+2. Run the setup wizard. You will see the **Terms, License & Privacy Policy** built and licensed by **Sadik Laskar**, and the installer will automatically:
+   * Install `tree.exe`, `app_icon.ico`, and `treeignore_icon.ico`.
+   * Prepend TreeVCS to System `PATH` so `tree` runs globally in PowerShell, Command Prompt, and Git Bash (taking precedence over Windows `System32\tree.com`).
+   * Associate `.treeignore` files with their dedicated TreeVCS Ignore icon in Windows Explorer.
+   * Add **"Open TreeVCS Shell here"** to the folder right-click context menu.
+3. Open a **new** terminal and verify:
    ```powershell
    tree --version
+   ```
 
-### Option B: Cloning and Building from Source (For Developers)
+### Option B: Build from Source (For Developers & Reviewers)
 
-If you are cloning the repository to contribute or build it yourself:
-
-1. Clone your repository:
-```powershell
-git clone [https://github.com/labsadik/TreeVCS.gif](https://github.com/labsadik/TreeVCS.gif)
-cd TreeVCS
-
-```
-
-
-2. Install dependencies:
-```powershell
-python -m pip install --upgrade pip
-pip install pyinstaller
-
-```
-
-
-3. Build the binary using PyInstaller:
-```powershell
-pyinstaller --onefile --name=tree --icon=scripts/app_icon.ico --version-file=version.txt --distpath=releases/v1.0.0 src/tree.py
-
-```
+1. Clone the repository:
+   ```powershell
+   git clone https://github.com/thesadiklaskar/Tree-Version-Control-System-like-git-in-your-system.git
+   cd Tree-Version-Control-System-like-git-in-your-system
+   ```
+2. Run the automated test suite:
+   ```powershell
+   python -m unittest discover -s tests -v
+   ```
+3. Build the standalone `tree.exe` (and Windows installer if Inno Setup 6+ is installed):
+   ```powershell
+   python -m pip install --upgrade pip pyinstaller
+   .\scripts\build_release.ps1
+   ```
+   Or invoke PyInstaller directly:
+   ```powershell
+   python scripts/generate_icons.py
+   pyinstaller --onefile --paths=src --name=tree --icon=scripts/app_icon.ico --version-file=version.txt --distpath=releases/v2.0.0 src/tree.py
+   ```
 
 ---
 
-## Setup & First-Time Configuration
+## First-Time Configuration
 
-After installing TreeVCS via the executable, configure your user identity before making snapshots:
+Configure your identity once (stored in `~/.treeconfig`, with automatic fallback to existing Git config if unset):
 
 ```powershell
-tree config --global user.name "Your Name"
+tree config --global user.name "Sadik Laskar"
 tree config --global user.email "your.email@example.com"
-
+tree config --list
 ```
 
 ---
 
-## Usage Guide & Command Reference
+## Complete Command Reference (`tree <command>`)
 
-TreeVCS can be launched interactively by simply typing `tree.exe` in your project folder, which opens the interactive shell prompt (`tree> `). Here is how to use it step-by-step with examples:
-
-### 1. Launch the Interactive Shell
-
-Navigate to your project folder in PowerShell and launch the tool:
+### 1. Initialize, Stage, Diff & Commit
 
 ```powershell
-cd C:\Users\YourUser\Projects\MyProject
-tree.exe
+# Initialize repository (creates .tree/ and default .treeignore)
+tree init
 
+# Check working tree status (standard, short, or JSON for AI agents)
+tree status
+tree status -s
+tree status --json
+
+# Stage changes (files, directories, -A/--all, -u/--update, -f/--force, -n/--dry-run)
+tree add .
+tree add src/ app.py
+tree add -A
+
+# Inspect diffs (working tree, staged, diffstat, commit range)
+tree diff
+tree diff --staged
+tree diff --stat
+
+# Record commits (-m, -a, --amend, --allow-empty)
+tree commit -m "Initial production commit"
+tree commit -am "Update core module"
+tree commit --amend -m "Refine commit message"
 ```
 
-*(Your prompt will change to `tree> `)*
+### 2. `.treeignore` Debugging & Visual Directory Tree
 
-### 2. Initialize a Repository
+```powershell
+# Display visual directory structure with [staged], [modified], [untracked], [conflict] badges
+tree tree
 
-Inside the interactive prompt, initialize tracking for your project:
+# Debug which .treeignore rule excludes a file
+tree check-ignore -v build/output.bin
 
-```text
-tree> init
-
+# List tracked, untracked, or ignored files
+tree ls-files
+tree ls-files --others
+tree ls-files --ignored
 ```
 
-*(This creates a `.tree/` directory and a `.treeignore` file. Files specified in `.treeignore` are automatically excluded from tracking, exactly like `.gitignore`).*
+### 3. Branching, 3-Way Merging, Stashing & Tags
 
-### 3. Stage and Commit Changes
+```powershell
+# Branch management
+tree branch
+tree checkout -b feature/api
+tree switch main
 
-Add your project files to the staging area and record a commit snapshot:
+# Merge with automatic 3-way LCA resolution and conflict markers
+tree merge feature/api
+tree merge --abort
+tree cherry-pick <commit>
 
-```text
-# Stage changes
-tree> add .
+# Stash & restore work-in-progress
+tree stash push -m "WIP changes"
+tree stash list
+tree stash pop
 
-# Commit with a message
-tree> commit -m "Initial production commit for v1.0.0"
-
+# Tags, file ops, restore, reset & clean
+tree tag -a v2.0.0 -m "Production release"
+tree mv old_name.py new_name.py
+tree rm --cached secret.txt
+tree restore --staged file.py
+tree restore file.py
+tree reset --hard HEAD~1
+tree clean -fd
 ```
 
-### 4. Check Status and History
+### 4. AI-Safe Checkpoints, History, Search & Cryptographic Audit
 
-Verify your working directory state or view past commits:
+```powershell
+# Zero-pollution AI/dev workspace checkpoints (never pollutes commit history)
+tree checkpoint save "Before agent refactor"
+tree checkpoint list
+tree checkpoint restore cp-0001
+tree checkpoint drop cp-0001
 
-```text
-# View file modification status
-tree> status
-
-# Display commit history log
-tree> log
-
+# History, search & integrity auditing
+tree log
+tree log --oneline -n 10 --all
+tree log --stat
+tree show HEAD
+tree show HEAD:README.md
+tree reflog
+tree grep -n "def "
+tree rev-parse --show-toplevel
+tree verify
+tree audit
+tree audit --json
 ```
 
-### 5. Render Directory Tree & Exit
+### 5. GitHub Collaboration (Zero API Keys Required)
 
-Display a visual layout of your directory or exit the shell:
+TreeVCS works with GitHub automatically using your system's Git Credential Manager, browser OAuth, or SSH keys — **no API keys required**:
 
-```text
-# Show directory structure
-tree> tree
+```powershell
+# Connect to a GitHub repository and push (honors .treeignore automatically)
+tree remote add origin https://github.com/thesadiklaskar/your-repo.git
+tree push -u origin main
+tree push --tags
 
-# Close the interactive shell
-tree> exit
+# Fetch & pull updates from GitHub into TreeVCS
+tree fetch origin
+tree pull origin main
 
+# Clone any GitHub repo directly into a TreeVCS-tracked workspace
+tree clone https://github.com/thesadiklaskar/your-repo.git
+```
+
+### 6. Interactive Shell
+
+Running `tree` (or `tree shell`) with no arguments launches the continuous `tree>` command shell:
+
+```powershell
+tree
 ```
 
 ---
 
-## VS Code Integration for `.treeignore`
+## VS Code & Explorer `.treeignore` Icon Integration
 
-To make `.treeignore` display with the proper ignore icon and syntax highlighting in VS Code, create a folder named `.vscode` in your project root and add a file named `settings.json` with the following configuration:
-
-```json
-{
-  "files.associations": {
-    ".treeignore": "ignore"
-  },
-  "git.ignoreLimitWarning": 10000,
-  "git.excludeFileName": ".treeignore"
-}
-
-```
+* **Windows Explorer:** The installer registers `.treeignore` with [scripts/treeignore_icon.ico](scripts/treeignore_icon.ico).
+* **VS Code Workspace:** [.vscode/settings.json](.vscode/settings.json) associates `.treeignore` with `ignore` syntax highlighting, and [vscode-treevcs/](vscode-treevcs/package.json) provides a dedicated custom `.treeignore` icon extension.
 
 ---
 
 ## Project Structure
 
 ```text
-TreeVCS/
+Tree-Version-Control-System-like-git-in-your-system/
+├── docs/
+│   └── images/
+│       └── treevcs_banner.jpg     # README hero banner visual
 ├── src/
-│   └── tree.py              # Main application entry point & CLI core
+│   ├── tree.py                    # CLI & interactive shell entry point
+│   └── treevcs/
+│       ├── __init__.py            # Package metadata & version (Sadik Laskar)
+│       ├── crypto.py              # SHA-256 zlib object store & path traversal guard
+│       ├── lock.py                # Atomic writes & concurrent .tree/index.lock
+│       ├── ui.py                  # Windows ANSI colors & visual tree renderer
+│       ├── ignore.py              # Full .treeignore engine & .git/info/exclude sync
+│       ├── config.py              # Hierarchical ~/.treeconfig & .tree/config.json
+│       ├── objects.py             # Stat-cached index, refs, reflog, v1 migration
+│       ├── diff_merge.py          # Unified diff, diffstat, LCA & 3-way merge
+│       ├── github_bridge.py       # Zero-API-key Git/GitHub bridge & VS Code sync
+│       └── commands.py            # Complete A-Z `tree` command suite
+├── tests/
+│   └── test_treevcs.py            # Automated unit & GitHub integration tests
 ├── scripts/
-│   ├── app_icon.ico         # Executable icon asset
-│   └── installer_script.iss # Inno Setup compilation script
-├── releases/
-│   └── v1.0.0/
-│       ├── tree.exe         # Compiled standalone binary
-│       └── tree_installer_v1.0.0.exe  # Final setup wizard
-├── version.txt              # Windows executable metadata
-└── README.md                # Documentation
-
+│   ├── generate_icons.py          # Generates Git-style app & .treeignore .ico/.svg icons
+│   ├── app_icon.ico               # Multi-res Git-inspired TreeVCS icon
+│   ├── treeignore_icon.ico        # Multi-res dedicated .treeignore icon
+│   ├── installer_script.iss       # Inno Setup Windows installer (PATH, EULA, icons)
+│   ├── build_release.ps1          # One-command Windows build & verification script
+│   └── assets/                    # Vector SVG sources for TreeVCS & .treeignore
+├── vscode-treevcs/                # Lightweight VS Code .treeignore icon & language support
+├── .github/workflows/release.yml  # Automated Windows .exe & installer CI/CD pipeline
+├── LICENSE                        # MIT License (Copyright (c) 2026 Sadik Laskar)
+├── TERMS_AND_POLICIES.txt         # Installer Terms, License & Zero-Telemetry Privacy Policy
+├── version.txt                    # Windows PE executable metadata
+└── README.md                      # Documentation
 ```
 
 ---
 
 ## Author & License
 
-* **Developer:** Sadik Laskar ([@labsadik](https://www.google.com/search?q=https://github.com/labsadik))
-* **Repository:** [https://github.com/labsadik/TreeVCS](https://github.com/labsadik/TreeVCS)
-* **License:** Distributed under the MIT License. See `LICENSE` for details.
+* **Creator, Builder & Licensor:** Sadik Laskar ([@thesadiklaskar](https://github.com/thesadiklaskar))
+* **GitHub Repository:** [https://github.com/thesadiklaskar/Tree-Version-Control-System-like-git-in-your-system](https://github.com/thesadiklaskar/Tree-Version-Control-System-like-git-in-your-system)
+* **License:** Distributed under the [MIT License](LICENSE). See [TERMS_AND_POLICIES.txt](TERMS_AND_POLICIES.txt) for installer terms and privacy policy.

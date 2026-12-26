@@ -2,7 +2,12 @@
 .tree/
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 *.spec
+.venv/
+venv/
 build/
 dist/
 releases/
+tree_installer*.exe

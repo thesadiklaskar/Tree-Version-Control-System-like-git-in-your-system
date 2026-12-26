@@ -1,7 +1,7 @@
 {
   "files.associations": {
-    ".treeignore": "ignore"
+    ".treeignore": "ignore",
+    "*.treeignore": "ignore"
   },
-  "git.ignoreLimitWarning": 10000,
-  "git.excludeFileName": ".treeignore"
+  "git.ignoreLimitWarning": 10000
 }

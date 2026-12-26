@@ -1,0 +1,37 @@
+{
+  "name": "treevcs-ignore-support",
+  "displayName": "TreeVCS (.treeignore Support & Icon)",
+  "description": "Syntax highlighting and dedicated icon support for .treeignore files in TreeVCS by Sadik Laskar.",
+  "version": "2.0.0",
+  "publisher": "SadikLaskar",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Languages",
+    "SCM Providers"
+  ],
+  "icon": "icons/treevcs.png",
+  "contributes": {
+    "languages": [
+      {
+        "id": "treeignore",
+        "aliases": [
+          "Tree Ignore",
+          "treeignore"
+        ],
+        "filenames": [
+          ".treeignore"
+        ],
+        "extensions": [
+          ".treeignore"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/treeignore.svg",
+          "dark": "./icons/treeignore.svg"
+        }
+      }
+    ]
+  }
+}
