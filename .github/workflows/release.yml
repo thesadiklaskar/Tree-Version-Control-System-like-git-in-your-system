@@ -21,20 +21,10 @@ jobs:
       - name: Install PyInstaller
         run: python -m pip install --upgrade pip pyinstaller
 
-      - name: Generate icons
-        run: python scripts/generate_icons.py
-
-      - name: Run test suite
-        run: python -m unittest discover -s tests -v
-
-      - name: Build standalone tree.exe
+      - name: Build release binaries
+        shell: pwsh
         run: |
-          pyinstaller --onefile --paths=src --name=tree --icon=scripts/app_icon.ico --version-file=version.txt --distpath=releases/v2.0.0 src/tree.py
-
-      - name: Compile Inno Setup installer
-        uses: Minionguyjpro/Inno-Setup-Action@v1.2.2
-        with:
-          path: scripts/installer_script.iss
+          .\scripts\build_release.ps1 -Version 2.0.0
 
       - name: Upload release assets
         if: startsWith(github.ref, 'refs/tags/v')

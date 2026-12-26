@@ -24,11 +24,33 @@ $SrcDir = Join-Path $RepoRoot "src"
 $IconFile = Join-Path $PSScriptRoot "app_icon.ico"
 $VersionFile = Join-Path $RepoRoot "version.txt"
 $WorkDir = Join-Path $RepoRoot "build"
+$OneDirDist = Join-Path $WorkDir "dist_dir"
 $EntryScript = Join-Path $SrcDir "tree.py"
 
 New-Item -ItemType Directory -Force -Path $DistDir | Out-Null
+New-Item -ItemType Directory -Force -Path $OneDirDist | Out-Null
+
+Write-Host "==> Building clean --onedir (--noupx) payload for Installer..." -ForegroundColor Cyan
+python -m PyInstaller `
+    --onedir `
+    --noupx `
+    --noconfirm `
+    --clean `
+    --paths $SrcDir `
+    --name tree `
+    --icon $IconFile `
+    --version-file $VersionFile `
+    --distpath $OneDirDist `
+    --workpath (Join-Path $WorkDir "onedir_work") `
+    --specpath $WorkDir `
+    $EntryScript
+
+if ($LASTEXITCODE -ne 0) { throw "PyInstaller --onedir build failed!" }
+
+Write-Host "==> Building standalone portable --onefile (--noupx) tree.exe..." -ForegroundColor Cyan
 python -m PyInstaller `
     --onefile `
+    --noupx `
     --noconfirm `
     --clean `
     --paths $SrcDir `
@@ -36,7 +58,7 @@ python -m PyInstaller `
     --icon $IconFile `
     --version-file $VersionFile `
     --distpath $DistDir `
-    --workpath $WorkDir `
+    --workpath (Join-Path $WorkDir "onefile_work") `
     --specpath $WorkDir `
     $EntryScript
 
@@ -46,7 +68,9 @@ $IsccCandidates = @(
     "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe",
     "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
     "${env:ProgramFiles}\Inno Setup 7\ISCC.exe",
-    "${env:ProgramFiles}\Inno Setup 6\ISCC.exe"
+    "${env:ProgramFiles}\Inno Setup 6\ISCC.exe",
+    "$env:LOCALAPPDATA\Programs\Inno Setup 7\ISCC.exe",
+    "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
 )
 $Iscc = $IsccCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
 

@@ -35,8 +35,8 @@ OutputDir=..\releases\v2.0.0
 OutputBaseFilename={#MyAppOutputBaseFilename}
 SetupIconFile=..\scripts\app_icon.ico
 UninstallDisplayIcon={app}\app_icon.ico
-Compression=lzma2/ultra64
-SolidCompression=yes
+Compression=lzma2
+SolidCompression=no
 WizardStyle=modern
 ShowLanguageDialog=no
 PrivilegesRequired=admin
@@ -57,7 +57,7 @@ Name: "assocignore"; Description: "Associate .treeignore files with dedicated Tr
 Name: "contextmenu"; Description: "Add 'Open TreeVCS Shell here' to folder right-click menu"; Flags: checkedonce
 
 [Files]
-Source: "..\releases\v2.0.0\tree.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\build\dist_dir\tree\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\scripts\app_icon.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\scripts\treeignore_icon.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
