@@ -1,7 +1,22 @@
-releases/*/*.exe
-releases/*.exe
+# TreeVCS & Python Build/Runtime Artifacts
+.tree/
+releases/
 dist/
 build/
 *.spec
+tree_installer*.exe
+
+# Python Caches & Environments
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+
+# Logs, Temp & OS Files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

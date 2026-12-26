@@ -1,13 +1,22 @@
 # TreeVCS Ignore File
 .tree/
+releases/
+dist/
+build/
+*.spec
+tree_installer*.exe
+
+# Python Caches & Environments
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-*.spec
+.pytest_cache/
 .venv/
 venv/
-build/
-dist/
-releases/
-tree_installer*.exe
+
+# Logs, Temp & OS Files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
